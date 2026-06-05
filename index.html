@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation — Shara & Bumi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --beige-light: #f7f2eb;
+    --beige-mid:   #e8dcc8;
+    --beige-warm:  #d4c4a8;
+    --beige-dark:  #b5a080;
+    --brown:       #6b4f35;
+    --brown-deep:  #3d2b1a;
+    --gold:        #c9a86c;
+    --gold-light:  #e8d5a3;
+    --cream:       #faf6f0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    background: var(--beige-light);
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(201,168,108,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(181,160,128,0.15) 0%, transparent 60%);
+    font-family: 'Jost', sans-serif;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .top-ornament {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeIn 1s ease both;
+  }
+
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .ornament-line .line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .ornament-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .ornament-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--beige-dark);
+  }
+
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--beige-mid);
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 60px; height: 60px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.5;
+  }
+  .card::before { top: 12px; left: 12px; border-width: 1px 0 0 1px; }
+  .card::after  { bottom: 12px; right: 12px; border-width: 0 1px 1px 0; }
+
+  /* ── HEADER ── */
+  .card-header {
+    padding: 52px 48px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--beige-mid);
+    position: relative;
+  }
+
+  .together-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--beige-dark);
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease 0.2s both;
+  }
+
+  .names-wrap {
+    animation: fadeUp 0.8s ease 0.4s both;
+  }
+
+  .bride-name, .groom-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 54px;
+    font-weight: 300;
+    color: var(--brown-deep);
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+
+  .ampersand-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 10px 0;
+  }
+
+  .amp-line {
+    width: 60px; height: 1px;
+    background: var(--beige-warm);
+  }
+
+  .ampersand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--beige-dark);
+    margin-top: 24px;
+    letter-spacing: 1px;
+    animation: fadeUp 0.8s ease 0.6s both;
+  }
+
+  /* ── BODY ── */
+  .card-body { padding: 40px 48px; }
+
+  .invite-block {
+    text-align: center;
+    margin-bottom: 36px;
+    animation: fadeUp 0.8s ease 0.7s both;
+  }
+
+  .invite-block p {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 2;
+    letter-spacing: 0.5px;
+  }
+
+  .invite-block strong {
+    font-weight: 500;
+    color: var(--brown-deep);
+  }
+
+  .gold-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 32px 0;
+  }
+
+  .gold-divider .gline {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--beige-warm), transparent);
+  }
+
+  .gold-divider .gem {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  .details-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--beige-mid);
+    border: 1px solid var(--beige-mid);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease 0.9s both;
+  }
+
+  .detail-cell {
+    background: var(--cream);
+    padding: 24px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.25s;
+    position: relative;
+  }
+
+  .detail-cell:hover { background: #f0e9de; }
+
+  .detail-cell:active { background: var(--beige-mid); }
+
+  .cell-icon {
+    font-size: 20px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .cell-label {
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--beige-dark);
+    margin-bottom: 8px;
+  }
+
+  .cell-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--brown-deep);
+    line-height: 1.3;
+  }
+
+  .cell-sub {
+    font-size: 11px;
+    color: var(--beige-dark);
+    margin-top: 4px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+
+  .detail-cell.full {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--beige-mid);
+  }
+
+  .rsvp-section {
+    animation: fadeUp 0.8s ease 1s both;
+  }
+
+  .rsvp-heading {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .rsvp-heading p {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--beige-dark);
+    font-weight: 500;
+  }
+
+  .rsvp-heading h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--brown-deep);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .rsvp-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .rsvp-input {
+    flex: 1;
+    padding: 13px 18px;
+    border: 1px solid var(--beige-warm);
+    border-radius: 1px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--brown-deep);
+    background: var(--beige-light);
+    outline: none;
+    letter-spacing: 0.5px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .rsvp-input:focus {
+    border-color: var(--gold);
+    background: var(--cream);
+  }
+
+  .rsvp-input::placeholder { color: var(--beige-warm); }
+
+  .rsvp-btn {
+    padding: 13px 16px;
+    background: var(--brown-deep);
+    color: var(--gold-light);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+
+  .rsvp-btn:hover { background: var(--brown); transform: translateY(-1px); }
+  .rsvp-btn:active { transform: scale(0.98); }
+
+  .closing {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--beige-mid);
+    animation: fadeUp 0.8s ease 1.1s both;
+  }
+
+  .closing-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--beige-dark);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .closing-names {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--brown-deep);
+    letter-spacing: 3px;
+  }
+
+  .card-footer {
+    background: var(--brown-deep);
+    padding: 20px 48px;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(61,43,26,0.55);
+    z-index: 999;
+    align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+
+  .modal-overlay.show { display: flex; }
+
+  .modal {
+    background: var(--cream);
+    border: 1px solid var(--beige-mid);
+    border-radius: 2px;
+    padding: 44px 36px;
+    max-width: 340px; width: 100%;
+    text-align: center;
+    position: relative;
+    animation: modalPop 0.35s cubic-bezier(0.175,0.885,0.32,1.275);
+  }
+
+  .modal::before, .modal::after {
+    content: '';
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity: 0.4;
+  }
+  .modal::before { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  .modal::after  { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+  @keyframes modalPop {
+    from { transform: scale(0.85) translateY(20px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+.modal-icon {
+  font-size: 36px;
+  margin-bottom: 16px;
+  color: var(--gold);
+}
+
+  .modal-eyebrow {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--beige-dark);
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--brown-deep);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .modal-text {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--brown);
+    line-height: 1.9;
+    margin-bottom: 28px;
+    white-space: pre-line;
+    letter-spacing: 0.3px;
+  }
+
+  .modal-close {
+    background: transparent;
+    border: 1px solid var(--brown-deep);
+    color: var(--brown-deep);
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 11px 30px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .modal-close:hover {
+    background: var(--brown-deep);
+    color: var(--gold-light);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .petal {
+    position: fixed;
+    pointer-events: none;
+    font-size: 14px;
+    opacity: 0;
+    z-index: 9999;
+    animation: petalFall linear forwards;
+  }
+
+  @keyframes petalFall {
+    0%   { opacity: 0.9; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0;   transform: translateY(100vh) rotate(360deg); }
+  }
+
+@media (max-width: 480px) {
+
+  .card-header {
+    padding: 40px 20px 30px;
+  }
+
+  .card-body {
+    padding: 30px 20px;
+  }
+
+  .card-footer {
+    padding: 18px 20px;
+  }
+
+  .bride-name,
+  .groom-name {
+    font-size: 42px;
+  }
+
+  .amp-line {
+    width: 40px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-cell.full {
+    grid-column: auto;
+  }
+
+  .rsvp-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .rsvp-input {
+    width: 100%;
+  }
+
+  .rsvp-btn {
+    width: 100%;
+    min-width: unset;
+    padding: 14px;
+    white-space: normal;
+  }
+
+  .cell-value {
+    font-size: 16px;
+  }
+
+  .modal {
+    padding: 35px 25px;
+  }
+
+  .ornament-line .line {
+    width: 50px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="top-ornament">
+    <div class="ornament-line">
+      <div class="line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="line"></div>
+    </div>
+    <div class="ornament-label">Wedding Invitation</div>
+  </div>
+
+  <div class="card">
+
+    <div class="card-header">
+      <div class="together-label">Together with their families</div>
+      <div class="names-wrap">
+        <div class="bride-name">Shara</div>
+        <div class="ampersand-wrap">
+          <div class="amp-line"></div>
+          <div class="ampersand">&amp;</div>
+          <div class="amp-line"></div>
+        </div>
+        <div class="groom-name">Bumi</div>
+      </div>
+      <div class="tagline">cordially invite you to celebrate their marriage</div>
+    </div>
+
+    <div class="card-body">
+
+      <div class="invite-block">
+        <p>
+          We joyfully request the honor of your presence<br>
+          as we exchange our vows and begin our forever.<br>
+          <br>
+          <strong>Your presence would mean the world to us.</strong>
+        </p>
+      </div>
+
+      <div class="gold-divider">
+        <div class="gline"></div>
+        <div class="gem"></div>
+        <div class="gline"></div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-cell" onclick="showModal('date')">
+          <span class="cell-icon">
+            <i class="fa-regular fa-calendar"></i>
+          </span>          
+          <div class="cell-label">Date</div>
+          <div class="cell-value">Tuesday<br>July 2027</div>
+          <div class="cell-sub">Tap for details</div>
+        </div>
+        <div class="detail-cell" onclick="showModal('time')">
+          <span class="cell-icon">
+            <i class="fa-regular fa-clock"></i>
+          </span>
+          <div class="cell-label">Time</div>
+          <div class="cell-value">9 : 00 AM</div>
+          <div class="cell-sub">Tap for details</div>
+        </div>
+        <div class="detail-cell full" onclick="showModal('venue')">
+          <span class="cell-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+          <div class="cell-label">Venue</div>
+          <div class="cell-value">Crazy Hotel</div>
+          <div class="cell-sub">Tap to see venue info</div>
+        </div>
+      </div>
+
+      <div class="gold-divider">
+        <div class="gline"></div>
+        <div class="gem"></div>
+        <div class="gline"></div>
+      </div>
+
+      <div class="rsvp-section">
+        <div class="rsvp-heading">
+          <p>Kindly reply</p>
+          <h3>Will you attend?</h3>
+        </div>
+        <div class="rsvp-row">
+          <input class="rsvp-input" id="nameInput" type="text" placeholder="Your full name..." maxlength="50" />
+          <button class="rsvp-btn" onclick="submitRsvp()">Attend</button>
+        </div>
+      </div>
+
+      <div class="closing">
+        <div class="closing-text">
+          "To love and to cherish, from this day forward."<br>
+          We cannot wait to celebrate with you.
+        </div>
+        <div class="closing-names">Shara &amp; Bumi</div>
+      </div>
+
+    </div>
+
+    <div class="card-footer">
+      <div class="footer-text">With love &nbsp;·&nbsp; Forever begins here</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon"></div>
+    <div class="modal-eyebrow" id="modalEyebrow"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-text" id="modalText"></div>
+    <button class="modal-close" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+  const detailModals = {
+    date: {
+      icon: '<i class="fa-regular fa-calendar"></i>',
+      eyebrow: 'Save the Date',
+      title: 'The Big Day',
+      text: 'Tuesday, July 7th, 2026\n\nWe kindly ask you to mark this day on your calendar and join us as we begin our forever together.'
+    },
+    time: {
+      icon: '<i class="fa-regular fa-clock"></i>',
+      eyebrow: 'Ceremony Time',
+      title: '9 : 00 in the Morning',
+      text: 'The ceremony begins promptly at 9:00 AM.\n\nPlease arrive a few minutes early so you don\'t miss a single moment.'
+    },
+    venue: {
+      icon: '<i class="fa-solid fa-location-dot"></i>',
+      eyebrow: 'Venue',
+      title: 'Crazy Hotel',
+      text: 'We look forward to celebrating this special day together in a beautiful setting.\n\nWe cannot wait to see you there.'
+    }
+  };
+
+  function showModal(type) {
+    const m = detailModals[type];
+    document.getElementById('modalIcon').innerHTML = m.icon;
+    document.getElementById('modalEyebrow').textContent = m.eyebrow;
+    document.getElementById('modalTitle').textContent   = m.title;
+    document.getElementById('modalText').textContent    = m.text;
+    document.getElementById('modalOverlay').classList.add('show');
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('show');
+  }
+
+  document.getElementById('nameInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') submitRsvp();
+  });
+
+  function submitRsvp() {
+    const input = document.getElementById('nameInput');
+    const name  = input.value.trim();
+    if (!name) { input.focus(); return; }
+
+    document.getElementById('modalIcon').textContent    = '🌸';
+    document.getElementById('modalEyebrow').textContent = 'RSVP Confirmed';
+    document.getElementById('modalTitle').textContent   = `Thank you, ${name}`;
+    document.getElementById('modalText').textContent    = `We are so glad you will be joining us\non our special day.\n\nSee you at Crazy Hotel\nSaturday, July 2027 · 9:00 AM\n\nWith love,\nShara & Bumi`;
+    document.getElementById('modalOverlay').classList.add('show');
+
+    input.value = '';
+    spawnPetals();
+  }
+
+  function spawnPetals() {
+    const symbols = ['🌸','🌿','✨','🤍'];
+    for (let i = 0; i < 14; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        p.style.cssText = `left:${Math.random()*100}vw;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*0.5}s;font-size:${12+Math.random()*10}px;`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 4000);
+      }, i * 60);
+    }
+  }
+</script>
+</body>
+</html>
